@@ -1,7 +1,7 @@
 import { projects } from "./content/projects/catalog";
 import { social } from "./content/social";
 
-export const origin = "https://rezaahadi.ir";
+export const origin = "https://www.rezaahadi.ir";
 export const routes = ["/", ...projects.map(({ slug }) => `/project/${slug}/`)];
 const image = origin + "/meta/reza-ahadi.png";
 const profile = {

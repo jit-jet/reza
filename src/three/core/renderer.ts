@@ -7,8 +7,6 @@ import { sceneWeights } from "../../animations/scenes";
 import { colors } from "../common/colors";
 import { threeSizes } from "../utils/sizes";
 
-import type { Camera, Object3D, Scene } from "three";
-
 let instance: WebGLRenderer | null = null;
 let canvas: HTMLCanvasElement | null = null;
 let visible = true;
@@ -37,8 +35,7 @@ const getInstance = () => {
 
 const resize = () => {
   if (!instance) return;
-  instance.setSize(threeSizes.width, threeSizes.height, false);
-  instance.setPixelRatio(threeSizes.pixelRatio);
+  instance.setDrawingBufferSize(threeSizes.width, threeSizes.height, threeSizes.pixelRatio);
 };
 
 const tick = () => {
@@ -49,7 +46,7 @@ const tick = () => {
     visible = shouldBeVisible;
   }
 
-  if (!instance || !shouldBeVisible) return;
+  if (!instance || !shouldBeVisible || document.hidden) return;
 
   if (sceneWeights.about > 0.001) {
     renderTarget.render();
@@ -60,51 +57,8 @@ const tick = () => {
   instance.render(scene.instance, camera.instance);
 };
 
-const compile = async () => {
-  await Promise.all([compileScene(camera.instance, scene.instance), compileScene(camera.instance, renderTarget.scene)]);
-};
-
 const setIsActive = (value: boolean) => {
   isActive = value;
-};
-
-const compileScene = async (camera: Camera, sceneToCompile: Scene) => {
-  if (!instance) {
-    console.error("Renderer not initialized");
-    return;
-  }
-
-  return new Promise<void>(async (resolve) => {
-    if (!instance) {
-      return;
-    }
-
-    const invisibleObjects: Object3D[] = [];
-    const instancedWithOriginalCullState: [Object3D, boolean][] = [];
-
-    sceneToCompile.traverse((child) => {
-      if (child.visible === false) {
-        invisibleObjects.push(child);
-        child.visible = true;
-      }
-
-      if (child.frustumCulled === true) {
-        instancedWithOriginalCullState.push([child, child.frustumCulled]);
-        child.frustumCulled = false; // Ensure it's rendered
-      }
-    });
-
-    instance.compile(sceneToCompile, camera);
-
-    invisibleObjects.forEach((child) => (child.visible = false));
-    instancedWithOriginalCullState.forEach(([child, originalState]) => {
-      child.frustumCulled = originalState;
-    });
-
-    renderTarget.render();
-
-    resolve();
-  });
 };
 
 const destroy = () => {
@@ -115,4 +69,4 @@ const destroy = () => {
   visible = true;
 };
 
-export const renderer = { init, destroy, getInstance, compile, setIsActive };
+export const renderer = { init, destroy, getInstance, setIsActive };

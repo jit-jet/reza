@@ -22,10 +22,32 @@
 
     <!-- portfolio-head -->
 
-    <link rel="preload" href="/fonts/Vazir-Regular.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/Vazir-Bold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/Vazir-Black.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/fonts/vazir.css" />
+    <style>
+      @font-face {
+        font-family: "Vazir";
+        src: url("/fonts/Vazir-Regular.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Vazir";
+        src: url("/fonts/Vazir-Bold.woff2") format("woff2");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Vazir";
+        src: url("/fonts/Vazir-Black.woff2") format("woff2");
+        font-weight: 900;
+        font-style: normal;
+        font-display: swap;
+      }
+    </style>
 
     <link rel="icon" type="image/png" sizes="96x96" href="/meta/reza.png?v=4" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="/meta/reza.svg?v=4" />
@@ -36,7 +58,7 @@
   <body class="is-loading">
     <div id="app"></div>
     <div class="preloader" aria-hidden="true">
-      <img class="preloader-stamp" src="/meta/reza-logo.png" alt="" width="112" height="112" />
+      <img class="preloader-stamp" src="/meta/reza-logo.svg" alt="" width="112" height="112" />
     </div>
     <script type="module" src="./src/main.ts"></script>
   </body>

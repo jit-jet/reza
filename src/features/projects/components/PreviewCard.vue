@@ -12,6 +12,8 @@ import Plus from "../../../components/icons/Plus.vue";
 
 import type { ProjectPreview } from "../../../content/types";
 
+let observer: IntersectionObserver | undefined;
+const nearViewport = ref(false);
 const tlRef = ref<gsap.core.Timeline | null>(null);
 const wrapperRef = ref<HTMLDivElement | null>(null);
 const imageRef = ref<HTMLImageElement | null>(null);
@@ -20,7 +22,15 @@ const props = defineProps<{
   preview?: ProjectPreview;
 }>();
 
-onMounted(async () => {
+onMounted(() => {
+  if (imageRef.value) {
+    observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      nearViewport.value = true;
+      observer?.disconnect();
+    }, { rootMargin: "900px 0px" });
+    observer.observe(imageRef.value);
+  }
   if (!wrapperRef.value || ScrollTrigger.isInViewport(wrapperRef.value)) {
     return;
   }
@@ -38,6 +48,7 @@ onMounted(async () => {
 });
 
 onUnmounted(() => {
+  observer?.disconnect();
   if (tlRef.value) {
     tlRef.value.kill();
     tlRef.value = null;
@@ -56,7 +67,20 @@ onUnmounted(() => {
     <div class="preview-card-top" ref="wrapperRef">
       <div class="preview-card-image-wrapper">
         <div class="preview-card-image-container">
-          <img :src="props.preview.thumbnail" :alt="props.preview.title" class="preview-card-image" ref="imageRef" />
+          <img
+            ref="imageRef"
+            loading="lazy"
+            decoding="async"
+            width="1440"
+            height="810"
+            sizes="auto, (max-width: 720px) 100vw, 50vw"
+            :srcset="nearViewport && props.preview.smallThumbnail
+              ? `${props.preview.smallThumbnail} 720w, ${props.preview.thumbnail} 1440w`
+              : undefined"
+            :src="nearViewport ? props.preview.thumbnail : undefined"
+            :alt="nearViewport ? props.preview.title : ''"
+            class="preview-card-image"
+          />
         </div>
       </div>
       <div class="preview-card-overlay">

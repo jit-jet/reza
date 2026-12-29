@@ -11,7 +11,7 @@ const { project } = defineProps<{
 
 <template>
   <div class="next-project children-unclickable">
-    <img :src="project.thumbnail" :alt="project.title" class="next-project-image" />
+    <img width="1440" height="810" :src="project.smallThumbnail || project.thumbnail" :alt="project.title" class="next-project-image" />
     <div class="next-project-content">
       <p class="next-project-prefix">{{ t("next-project") }}:</p>
       <h3 class="next-project-title">{{ project.title }}</h3>
@@ -87,6 +87,7 @@ const { project } = defineProps<{
 
   &-image {
     border-radius: var(--radius-sm);
+    height: 100%;
     max-height: 100%;
     width: auto;
   }

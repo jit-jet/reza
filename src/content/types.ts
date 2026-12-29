@@ -25,5 +25,6 @@ export interface ProjectPreview {
   title: string;
   slug: string;
   thumbnail: string;
+  smallThumbnail?: string;
   description: string;
 }

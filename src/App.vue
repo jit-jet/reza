@@ -1,24 +1,35 @@
 <script setup lang="ts">
-import { watch } from "vue";
+import { defineAsyncComponent, ref, watch } from "vue";
 import { locale } from "./i18n/store";
 import { renderHead } from "./seo";
 import Header from "./components/Header.vue";
 import { useTranslations } from "./i18n/composables/useTranslations";
-import { usePreloader } from "./composables/usePreloader";
+import { finishLoading } from "./composables/usePreloader";
 import Cursor from "./components/Cursor.vue";
 import { useAgent } from "./composables/useAgent";
-import { useRouteObserver } from "./composables/useRouteObserver";
+import { projectId, projectVisible, useRouteObserver } from "./composables/useRouteObserver";
 import Home from "./features/home/components/Home.vue";
-import Project from "./features/projects/components/Project.vue";
 import { useProjectTransition } from "./composables/useProjectTransition";
 import { useScroll } from "./composables/useScroll";
-import { projectVisible } from "./composables/useRouteObserver";
 import ProjectBackground from "./features/projects/components/ProjectBackground.vue";
+
+const Project = defineAsyncComponent({
+  loader: () => import("./features/projects/components/Project.vue"),
+  onError(error, _retry, fail) {
+    finishLoading();
+    console.error(error);
+    fail();
+  },
+});
 
 const { isTransitioning } = useProjectTransition();
 
 useTranslations();
-usePreloader();
+// Keep the home scene alive across transitions, but skip it on direct project entries.
+const showHome = ref(!projectId.value);
+watch(projectId, id => {
+  if (!id) showHome.value = true;
+});
 useScroll();
 const { path } = useRouteObserver();
 watch([path, locale], ([pathname, language]) => {
@@ -35,7 +46,7 @@ const { isTouch } = useAgent();
 
   <!-- main page -->
   <div :class="{ 'home-wrapper-projectIsReady': projectVisible }">
-    <Home />
+    <Home v-if="showHome" />
   </div>
 
   <!-- overlay page -->
@@ -48,7 +59,7 @@ const { isTouch } = useAgent();
     }"
   >
     <div class="project-content">
-      <Project />
+      <Project v-if="projectId || isTransitioning" @vue:mounted="finishLoading" />
     </div>
   </div>
 

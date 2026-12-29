@@ -1,34 +1,29 @@
 <script setup lang="ts">
 import Layout from "../../../components/Layout.vue";
 import Hero from "./Hero.vue";
-import About from "./About.vue";
-//import AboutSections from "../features/about/Sections.vue";
 import Projects from "./Projects.vue";
-import Contact from "./Contact.vue";
 import Footer from "../../../components/Footer.vue";
-import { ref, onMounted, onUnmounted, watchEffect, computed, watch } from "vue";
-import { three } from "../../../three";
-import { animations } from "../../../animations";
+import { nextTick, shallowRef, ref, onMounted, onUnmounted, watchEffect, computed, watch } from "vue";
 import HeaderHome from "../../../components/HeaderHome.vue";
-import { preloaderVisible } from "../../../composables/usePreloader";
+import { finishLoading, preloaderVisible } from "../../../composables/usePreloader";
 import ScrollIcon from "../../../components/ScrollIcon.vue";
-import { raycast } from "../../../three/utils/raycast";
+import { cursorHover } from "../../../utils/cursorHover";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useAgent } from "../../../composables/useAgent";
 import { projectId, projectVisible } from "../../../composables/useRouteObserver";
 import { isTransitioning } from "../../../composables/useProjectTransition";
-import { renderer } from "../../../three/core/renderer";
 
+const scene = shallowRef<typeof import("../scene")>();
 const introRef = ref<HTMLElement | null>(null);
 const stickyObserver = ref<IntersectionObserver | null>(null);
-const scrolledPastIntro = ref(false);
+const scrolledPastIntro = ref(true);
 const projectsLoaded = ref(false);
 const contactRef = ref<HTMLElement | null>(null);
 const contactBottom = ref<number>(0);
 const aboutSpacerRef = ref<HTMLElement | null>(null);
 const isHoveringObject3D = ref<boolean>(false);
 const threeCanvasRef = ref<HTMLCanvasElement | null>(null);
-const threeInitialized = ref<boolean>(false);
 const { isTouch } = useAgent();
 
 const handleIntersection = (entries: IntersectionObserverEntry[]) => {
@@ -60,76 +55,69 @@ watchEffect((onInvalidate) => {
   const resizeObserver = new ResizeObserver(updateContactBottomOffset);
   resizeObserver.observe(contactRef.value as HTMLElement);
 
-  //const intersectionObserver = new IntersectionObserver(updateContactBottomOffset);
-  //intersectionObserver.observe(contactRef.value as HTMLElement);
+  const footer = contactRef.value.nextElementSibling;
+  if (footer) resizeObserver.observe(footer);
 
   onInvalidate(() => {
     resizeObserver.disconnect();
-    //intersectionObserver.disconnect();
   });
 });
 
 const updateCursor = () => {
   if (isTouch.value) return;
-  const hoveringBox = raycast.getHoveringBox();
+  const hoveringBox = scene.value?.raycast.getHoveringBox();
   const shouldBePointer = !!hoveringBox;
 
   if (shouldBePointer !== isHoveringObject3D.value) {
+    cursorHover.overBox = shouldBePointer;
     isHoveringObject3D.value = shouldBePointer;
     document.documentElement.style.cursor = shouldBePointer ? "pointer" : "";
   }
 };
 
-onMounted(() => {
+onMounted(async () => {
   stickyObserver.value = new IntersectionObserver(handleIntersection);
   stickyObserver.value.observe(introRef.value as HTMLElement);
 
-  if (threeCanvasRef.value && !threeInitialized.value) {
-    three.init(threeCanvasRef.value);
-    threeInitialized.value = true;
+  try {
+    const runtime = await import("../scene");
+    if (!threeCanvasRef.value) return;
+    scene.value = runtime;
+    await nextTick();
+    await runtime.three.init(threeCanvasRef.value);
+    if (!threeCanvasRef.value) return;
+    runtime.animations.init();
+    gsap.ticker.add(updateCursor);
+  } catch (error) {
+    console.error("Could not start 3D scene", error);
+  } finally {
+    finishLoading();
+    // Measure scroll ranges once the body is unlocked and the text has its final size.
+    await nextTick();
+    await document.fonts.ready;
+    if (threeCanvasRef.value && !projectVisible.value) ScrollTrigger.refresh();
   }
-
-  gsap.ticker.add(updateCursor);
 });
 
 onUnmounted(() => {
   stickyObserver.value?.disconnect();
   stickyObserver.value = null;
 
-  three.destroy();
+  scene.value?.three.destroy();
 
   document.documentElement.style.cursor = "";
 
   gsap.ticker.remove(updateCursor);
-  animations.destroy();
+  scene.value?.animations.destroy();
 });
 
 const handleProjectsLoaded = () => {
   projectsLoaded.value = true;
 };
 
-watchEffect((onInvalidate) => {
-  if (
-    projectsLoaded &&
-    threeInitialized &&
-    //(projectId.value === null || isTransitioning.value) &&
-    !preloaderVisible.value
-  ) {
-    animations.init();
-  }
-
-  onInvalidate(() => {
-    animations.destroy();
-  });
+watchEffect(() => {
+  scene.value?.renderer.setIsActive(!projectVisible.value);
 });
-
-watch(
-  projectVisible,
-  (newVal) => {
-    renderer.setIsActive(!newVal);
-  },
-  { immediate: true },
-);
 </script>
 
 <template>
@@ -150,7 +138,7 @@ watch(
         >
           <canvas :class="['three-canvas', { 'three-canvas-contact': !isStickyVisible }]" ref="threeCanvasRef"></canvas>
           <div :class="{ 'intro-about-hidden': !isStickyVisible }">
-            <About :spacer-ref="aboutSpacerRef" />
+            <component v-if="scene" :is="scene.About" :spacer-ref="aboutSpacerRef" />
           </div>
         </div>
         <Hero class="intro-hero" id="hero" />
@@ -159,12 +147,12 @@ watch(
       </div>
       <Projects id="projects" @loaded="handleProjectsLoaded" />
       <div ref="contactRef" class="home-contact">
-        <Contact id="contact" v-if="projectsLoaded" />
+        <component v-if="scene && projectsLoaded" :is="scene.Contact" id="contact" />
       </div>
       <Footer :withSocial="false"></Footer>
     </Layout>
   </div>
-  <HeaderHome v-if="projectsLoaded" />
+  <HeaderHome v-if="projectsLoaded && scene" />
 </template>
 
 <style scoped lang="scss">
@@ -172,6 +160,8 @@ watch(
   width: calc(var(--svw) * 100);
   height: calc(var(--lvh) * 100);
   max-height: calc(var(--lvh) * 100);
+  display: block;
+  flex: none;
   position: relative;
   overflow: hidden;
 
@@ -277,6 +267,8 @@ watch(
   width: calc(var(--svw) * 100);
   height: calc(var(--lvh) * 100);
   max-height: calc(var(--lvh) * 100);
+  display: block;
+  flex: none;
   position: relative;
   overflow: hidden;
 

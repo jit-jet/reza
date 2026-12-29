@@ -16,11 +16,23 @@ export default defineConfig({
         if (index?.type !== "asset" || typeof index.source !== "string" || !index.source.includes(renderHead("/"))) {
           this.error("Missing portfolio metadata in index.html");
         }
+        // Start only the assets needed by this route, before Vue mounts.
+        const assets = Object.values(bundle).filter(entry => entry.type === "asset");
+        const preload = (name: string, as: "image" | "fetch") => {
+          const asset = assets.find(entry => entry.names.includes(name));
+          if (!asset) return "";
+          const options = as === "fetch" ? 'crossorigin fetchpriority="low"' : 'fetchpriority="high"';
+          return `<link rel="preload" href="/${asset.fileName}" as="${as}" ${options}>`;
+        };
+        const template = index.source;
+        index.source = template.replace("</head>", () =>
+          preload("reza.glb", "fetch") + preload("room.glb", "fetch") + "</head>");
         for (const route of routes.slice(1)) {
           this.emitFile({
             type: "asset",
             fileName: route.slice(1) + "index.html",
-            source: index.source.replace(renderHead("/"), () => renderHead(route)),
+            source: template.replace(renderHead("/"), () => renderHead(route))
+              .replace("</head>", () => preload(route.split("/")[2] + ".webp", "image") + "</head>"),
           });
         }
       },

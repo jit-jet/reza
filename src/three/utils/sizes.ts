@@ -11,6 +11,7 @@ class ThreeSizes extends EventEmitter<{
 
   init(_canvas: HTMLCanvasElement) {
     this.canvas = _canvas;
+    this.resize();
     this.observer = new ResizeObserver(this.resize.bind(this));
     this.observer.observe(this.canvas);
   }
@@ -18,9 +19,11 @@ class ThreeSizes extends EventEmitter<{
   resize() {
     const rect = this.canvas?.getBoundingClientRect();
     if (!rect || !rect.width || !rect.height) return;
-    this.width = rect?.width ?? 0;
-    this.height = rect?.height ?? 0;
-    this.pixelRatio = Math.min(window.devicePixelRatio, 2);
+    const pixelRatio = Math.min(window.devicePixelRatio, 2);
+    if (this.width === rect.width && this.height === rect.height && this.pixelRatio === pixelRatio) return;
+    this.width = rect.width;
+    this.height = rect.height;
+    this.pixelRatio = pixelRatio;
     this.emit("resize", { width: this.width, height: this.height, pixelRatio: this.pixelRatio });
   }
 

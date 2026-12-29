@@ -4,7 +4,7 @@ import { lerp } from "../utils/math";
 import gsap from "gsap";
 import ArrowRightLong from "./icons/ArrowRightLong.vue";
 import { path } from "../composables/useRouteObserver";
-import { raycast } from "../three/utils/raycast";
+import { cursorHover } from "../utils/cursorHover";
 import { projectId } from "../composables/useRouteObserver";
 
 const cursorWrapperRef = ref<HTMLElement | null>(null);
@@ -24,7 +24,7 @@ const tick = () => {
   currentX.value = lerp(currentX.value, mouseX.value, lerpSpeed);
   currentY.value = lerp(currentY.value, mouseY.value, lerpSpeed);
 
-  const hoveringBox = raycast.getHoveringBox();
+  const hoveringBox = cursorHover.overBox;
 
   if (hoveringBox) {
     if (!isVisible.value) {

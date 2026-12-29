@@ -1,5 +1,6 @@
 import { onMounted, watch } from "vue";
-import { loadTranslations } from "../utils/load";
+import fa from "../messages/namespaces/common/fa.json";
+import en from "../messages/namespaces/common/en.json";
 import { locale, translations } from "../store";
 import { LOCALES, LOCALE_DEFAULT } from "../constants";
 
@@ -20,11 +21,9 @@ export const useTranslations = () => {
 
   watch(
     locale,
-    async (newLocale) => {
+    (newLocale) => {
       if (!newLocale) return;
-      const messages = await loadTranslations("common", newLocale);
-      if (locale.value !== newLocale) return;
-      translations.value = messages ?? {};
+      translations.value = newLocale === "fa" ? fa : en;
     },
     { immediate: true },
   );

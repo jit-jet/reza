@@ -17,6 +17,7 @@ let objects: {
 } | null = null;
 
 const init = () => {
+  tick();
   initObjects();
   shadow.init();
   gsap.ticker.add(tick);

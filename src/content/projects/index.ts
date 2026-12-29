@@ -7,6 +7,7 @@ import type { ProjectContent } from "../types";
 
 import { projects } from "./catalog";
 
+const small = import.meta.glob<string>("../../assets/thumbnails/*-720.webp", { eager: true, import: "default" });
 const thumbnails = { carkhodro, ordme, cutieto, ordingpart };
 
 export const projectIds = projects.map(({ slug }) => slug);
@@ -15,6 +16,7 @@ export function getProjects(locale: Locale) {
   return projects.map((project) => ({
     slug: project.slug,
     thumbnail: thumbnails[project.slug],
+    smallThumbnail: small[`../../assets/thumbnails/${project.slug}-720.webp`],
     live: project.live,
     ...project[locale],
   }));
