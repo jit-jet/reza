@@ -3,6 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      /* Keep the loader centered before the application stylesheet arrives. */
+      .preloader {
+        position: fixed;
+        inset: 0;
+        z-index: var(--z-index-preloader, 100);
+        display: grid;
+        place-items: center;
+        background: var(--color-beige-400, #f5efe6);
+      }
+      .preloader-stamp {
+        display: block;
+        width: 112px;
+        height: auto;
+      }
+    </style>
 
     <!-- portfolio-head -->
 
@@ -20,7 +36,7 @@
   <body class="is-loading">
     <div id="app"></div>
     <div class="preloader" aria-hidden="true">
-      <img class="preloader-stamp" src="/meta/reza-logo.png" alt="" width="144" height="144" fetchpriority="high" />
+      <img class="preloader-stamp" src="/meta/reza-logo.png" alt="" width="112" height="112" />
     </div>
     <script type="module" src="./src/main.ts"></script>
   </body>
