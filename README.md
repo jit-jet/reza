@@ -12,6 +12,20 @@ Built with **Vue 3**, **TypeScript**, and **Vite**. Motion via **GSAP** and **Le
 | `npm run build` | `vue-tsc` then production bundle to `dist/` |
 | `npm run preview` | Serve the production build locally |
 | `npm run typecheck` | Typecheck only (`vue-tsc -b`) |
+| `npm run test:lite` | Build and test both rendering paths and hosting adapters on Node 22.18+ |
+
+## Lightweight HTML
+
+The build produces Persian and English HTML at `/lite/` and `/lite/en/`, with one detail page per project.
+The pages share the portfolio catalog, translations, skills, contacts and SEO metadata with Vue.
+Only non-executable JSON-LD, inline CSS and local images are needed. Thumbnails are converted to 640×360 WebP at build time.
+
+Deploy this project directory with Node 22.18+ and the normal Vite build on Vercel or Netlify.
+Vercel uses `middleware.ts`. Netlify uses `netlify/edge-functions/portfolio.ts` and `netlify.toml`.
+Uploading only `dist` serves the static pages but omits automatic routing.
+Both hosts and Vite use `routing.ts` to select the lightweight response for known crawler user agents on existing page URLs.
+The browser version remains the default. Keep any additional CDN cache aware of `Vary: User-Agent`.
+Both variants keep the existing canonical URLs and project-level robots directives.
 
 ## Content
 

@@ -14,7 +14,7 @@ const profile = {
   sameAs: social.map(({ url }) => url).filter((url) => url.startsWith("https://")),
 };
 
-function escapeHtml(text: string) {
+export function escapeHtml(text: string) {
   return text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
 }
 
