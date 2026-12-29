@@ -53,7 +53,7 @@ export function renderHead(pathname: string, language: "fa" | "en" = "fa") {
   };
   const tags = {
     description,
-    robots: "index, follow",
+    robots: project ? "noindex, follow" : "index, follow",
     author: person.name,
     "og:type": "website",
     "og:locale": english ? "en_US" : "fa_IR",

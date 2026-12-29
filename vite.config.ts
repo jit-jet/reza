@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import glsl from "vite-plugin-glsl";
-import { origin, renderHead, routes } from "./src/seo";
+import { renderHead, routes } from "./src/seo";
 
 export default defineConfig({
   plugins: [
@@ -23,14 +23,6 @@ export default defineConfig({
             source: index.source.replace(renderHead("/"), () => renderHead(route)),
           });
         }
-        this.emitFile({
-          type: "asset",
-          fileName: "sitemap.xml",
-          source: `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes.map((path) => `  <url><loc>${origin}${path}</loc></url>`).join("\n")}
-</urlset>`,
-        });
       },
     },
     vue(),
