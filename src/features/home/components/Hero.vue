@@ -29,7 +29,7 @@ import { t } from "../../../i18n/utils/translate";
   &-content {
     align-items: center;
     justify-content: center;
-    height: 46%;
+    height: 33%;
 
     @include mixins.landscape {
       height: 100%;

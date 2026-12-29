@@ -27,7 +27,7 @@ export const points = {
   portrait: {
     hero: {
       position: { x: 0, y: 8.2, z: 16 },
-      focus: { x: 0, y: 5.2, z: 0 },
+      focus: { x: 0, y: 4.4, z: 0 },
     },
     "about-1": {
       //position: { x: 0, y: 5.5, z: 20 },

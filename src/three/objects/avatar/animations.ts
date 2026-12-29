@@ -5,7 +5,6 @@ import { resources } from "../../../utils/resources";
 import { sceneWeights } from "../../../animations/scenes";
 import { face } from "./face";
 import { sleepingSprite } from "../contact/sleeping-sprite";
-import { isFeatureEnabled } from "../../../utils/features";
 
 import type { AnimationClip, Object3D } from "three";
 
@@ -13,7 +12,7 @@ let mixer: AnimationMixer;
 let activeAction: string | null = null;
 const actions = new Map<string, AnimationAction>();
 let isAwake = false;
-const wavingStrength = { value: isFeatureEnabled("introWave") ? 1 : 0 };
+const wavingStrength = { value: 0 };
 
 const init = () => {
   mixer = new AnimationMixer(avatar.getMesh() as Object3D);
@@ -21,8 +20,6 @@ const init = () => {
   setupActions();
 
   play("desktop-idle");
-
-  wave();
 };
 
 const getActionFromMesh = (name: string) => {
@@ -109,18 +106,16 @@ const updateIntro = () => {
 };
 
 const wave = () => {
-  //get wave duration from action
   const waveAction = actions.get("wave");
   if (!waveAction) return;
   const tl = gsap.timeline();
 
   const waveDuration = waveAction.getClip().duration;
-  waveAction.play();
+  waveAction.reset().play();
 
-  tl.add(face.wave());
-  tl.fromTo(wavingStrength, { value: 1 }, { value: 0 }, waveDuration - 0.2);
-
-  return tl;
+  tl.to(wavingStrength, { value: 1, duration: 0.42, ease: "power1.inOut" }, 0);
+  tl.add(face.wave(), 0);
+  tl.to(wavingStrength, { value: 0 }, waveDuration - 0.2);
 };
 
 const wakeUp = () => {

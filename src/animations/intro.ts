@@ -1,4 +1,4 @@
-//import { animations as avatarAnimations } from "../three/objects/avatar/animations";
+import { animations as avatarAnimations } from "../three/objects/avatar/animations";
 import { isFeatureEnabled } from "../utils/features";
 import gsap from "gsap";
 import { mouse } from "../three/objects/room/mouse";
@@ -6,9 +6,8 @@ import { mouse } from "../three/objects/room/mouse";
 const play = () => {
   if (!isFeatureEnabled("introWave")) return;
 
-  //avatarAnimations.wave();
-
-  const tl = gsap.timeline();
+  const tl = gsap.timeline({ delay: 0.7 });
+  tl.call(avatarAnimations.wave);
   tl.set(mouse.enabled, { value: true }, 0.3);
 };
 

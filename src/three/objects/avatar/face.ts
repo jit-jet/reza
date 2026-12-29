@@ -1,5 +1,6 @@
 import gsap from "gsap";
-import { Euler, MathUtils, Quaternion, type SkinnedMesh } from "three";
+import { Euler, MathUtils, Quaternion, Vector3, type SkinnedMesh } from "three";
+import { camera } from "../../core/camera";
 import { sceneWeights } from "../../../animations/scenes";
 
 const pointer = { x: 0, y: 0, until: 0 };
@@ -17,7 +18,7 @@ function look(event: PointerEvent) {
 }
 
 function scheduleBlink() {
-  nextBlink = gsap.delayedCall(2.8 + Math.random() * 3, () => {
+  nextBlink = gsap.delayedCall(2.2 + Math.random() * 2.5, () => {
     if (sceneWeights.contact < 0.001 || pose.awake === 1) {
       gsap
         .timeline()
@@ -36,14 +37,16 @@ function init(body: SkinnedMesh) {
   if (blink === undefined || smileIndex === undefined || browLeft === undefined || browRight === undefined) {
     throw new Error("Missing eyelid, mouth or eyebrow shape");
   }
+  const head = body.skeleton.getBoneByName("headBone");
+  if (!head) throw new Error("Missing head bone");
+  const target = new Vector3();
+  const direction = new Vector3();
   const eyes = ["eyeLeft", "eyeRight"].map((name) => {
     const bone = body.skeleton.getBoneByName(name);
     if (!bone) throw new Error("Missing " + name);
-    return { bone, rest: bone.quaternion.clone() };
+    return { bone, rest: bone.quaternion.clone(), inverse: bone.quaternion.clone().invert(), yaw: 0, pitch: 0 };
   });
-  let yaw = 0,
-    pitch = 0,
-    smile = 0,
+  let smile = 0,
     brow = 0;
   update = () => {
     const t = gsap.ticker.time;
@@ -52,14 +55,24 @@ function init(body: SkinnedMesh) {
     const awake = contact ? pose.awake : 1;
     const greeting = contact ? 0 : pose.greeting;
     const desk = !contact && sceneWeights.about < 0.1 && greeting < 0.1;
-    const follow = !desk && performance.now() < pointer.until;
-    // Small eye movements between fixations, with a downward bias at the desk.
-    const x = follow ? pointer.x * 0.205 : desk ? 0.105 * Math.sin(t * 1.6) : 0.052 * Math.sin(1.7 * t);
-    const y = follow ? pointer.y * 0.098 : desk ? 0.085 : 0.018 * Math.cos(1.3 * t);
-    yaw = MathUtils.damp(yaw, x * awake, 14, dt);
-    pitch = MathUtils.damp(pitch, y * awake, 14, dt);
-    eyes.forEach(({ bone, rest }, i) => {
-      rotation.set(pitch, yaw + (i ? -0.017 : 0.017), 0);
+    const facingCamera = contact || sceneWeights.about > 0.1;
+    const follow = !desk && !facingCamera && performance.now() < pointer.until;
+    const x = follow ? pointer.x * 0.24 : desk ? 0.125 * Math.sin(t * 1.9) : 0.062 * Math.sin(2.1 * t);
+    const y = follow ? pointer.y * 0.115 : desk ? 0.085 : 0.023 * Math.cos(1.65 * t);
+    if (facingCamera) head.worldToLocal(camera.instance.getWorldPosition(target));
+    eyes.forEach((eye, i) => {
+      const { bone, rest, inverse } = eye;
+      let yaw = x + (i ? -0.017 : 0.017);
+      let pitch = y;
+      if (facingCamera) {
+        // Aim each eye from its own pivot, allowing for the animated head pose.
+        direction.subVectors(target, bone.position).applyQuaternion(inverse);
+        yaw = MathUtils.clamp(Math.atan2(direction.x, direction.z), -0.35, 0.35) + x * 0.45;
+        pitch = MathUtils.clamp(-Math.atan2(direction.y, Math.hypot(direction.x, direction.z)), -0.35, 0.35) + y;
+      }
+      eye.yaw = MathUtils.damp(eye.yaw, yaw * awake, 14, dt);
+      eye.pitch = MathUtils.damp(eye.pitch, pitch * awake, 14, dt);
+      rotation.set(eye.pitch, eye.yaw, 0);
       bone.quaternion.copy(rest).multiply(delta.setFromEuler(rotation));
     });
     smile = MathUtils.damp(
