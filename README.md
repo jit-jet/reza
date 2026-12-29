@@ -21,7 +21,8 @@ The pages share the portfolio catalog, translations, skills, contacts and SEO me
 Only non-executable JSON-LD, inline CSS and local images are needed. Thumbnails are converted to 640×360 WebP at build time.
 
 Deploy this project directory with Node 22.18+ and the normal Vite build on Vercel or Netlify.
-Vercel uses `middleware.ts`. Netlify uses `netlify/edge-functions/portfolio.ts` and `netlify.toml`.
+Vercel uses static routes in `vercel.json` with no request-time function. After changing project slugs or the crawler pattern, run `npm run routes:vercel` and commit the updated JSON before deploying.
+Netlify uses `netlify/edge-functions/portfolio.ts` and `netlify.toml`.
 Uploading only `dist` serves the static pages but omits automatic routing.
 Both hosts and Vite use `routing.ts` to select the lightweight response for known crawler user agents on existing page URLs.
 The browser version remains the default. Keep any additional CDN cache aware of `Vary: User-Agent`.

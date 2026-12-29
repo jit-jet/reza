@@ -6,8 +6,9 @@ import { mouse } from "../three/objects/room/mouse";
 const play = () => {
   if (!isFeatureEnabled("introWave")) return;
 
-  const tl = gsap.timeline({ delay: 0.7 });
-  tl.call(avatarAnimations.wave);
+  avatarAnimations.wave();
+
+  const tl = gsap.timeline();
   tl.set(mouse.enabled, { value: true }, 0.3);
 };
 

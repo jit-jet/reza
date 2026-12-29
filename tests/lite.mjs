@@ -3,8 +3,59 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { preview } from "vite";
 import sharp from "sharp";
-import vercel from "../middleware.ts";
+import { existsSync } from "node:fs";
+import { projects as catalog } from "../src/content/projects/catalog.ts";
 import netlify from "../netlify/edge-functions/portfolio.ts";
+
+const { routes } = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
+
+// Exercise the actual static selectors and destination captures without a Vercel function.
+function vercel(req) {
+  const { pathname } = new URL(req.url);
+  for (const route of routes) {
+    const pattern = new RegExp(route.src);
+    if (!pattern.test(pathname) || route.continue || !route.methods.includes(req.method)) continue;
+    if (
+      route.has.every(
+        ({ type, key, value }) => type === "header" && new RegExp("^" + value + "$").test(req.headers.get(key) ?? ""),
+      )
+    )
+      return pathname.replace(pattern, route.dest);
+  }
+}
+
+test("Vercel selects existing HTML files without invoking middleware", async () => {
+  assert.equal(existsSync("middleware.ts") || existsSync("middleware.js"), false);
+  for (const path of ["/", ...catalog.map(({ slug }) => "/project/" + slug + "/")]) {
+    const dest = "/lite" + path + "index.html";
+    assert.match(await readFile("dist" + dest, "utf8"), /<main>/);
+    assert.match(await readFile("dist" + path + "index.html", "utf8"), /<script type="module"/);
+    for (const variant of [path, path + "index.html", path.slice(0, -1) || "/"]) {
+      assert.match(variant, new RegExp(routes[0].src));
+      assert.equal(routes[0].headers.Vary, "User-Agent");
+      for (const ua of [
+        "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+        "Bingbot",
+        "ChatGPT-User/1.0",
+        "ClaudeBot",
+        "google-inspectiontool",
+        "facebookexternalhit/1.1",
+        "GPTBOT",
+      ]) {
+        const req = new Request("https://example.org" + variant, { headers: { "User-Agent": ua } });
+        assert.equal(vercel(req), dest);
+      }
+      assert.equal(
+        vercel(
+          new Request("https://example.org" + variant, {
+            headers: { "user-agent": "Mozilla/5.0 Chrome/130.0.0.0 Safari/537.36" },
+          }),
+        ),
+        undefined,
+      );
+    }
+  }
+});
 
 test("hosting adapters rewrite only crawler page requests and preserve the query", () => {
   const request = (path, agent = "Googlebot", method = "GET") =>
@@ -18,9 +69,7 @@ test("hosting adapters rewrite only crawler page requests and preserve the query
     for (const method of ["GET", "HEAD"]) {
       const req = request(path + "?a=1", "GPTBot", method);
       assert.equal(netlify(req).href, "https://example.org" + target + "?a=1");
-      const response = vercel(req);
-      assert.equal(response.headers.get("x-middleware-rewrite"), "https://example.org" + target + "index.html?a=1");
-      assert.equal(response.headers.get("vary"), "User-Agent");
+      assert.equal(vercel(req), target + "index.html");
     }
   }
   for (const req of [
@@ -31,7 +80,7 @@ test("hosting adapters rewrite only crawler page requests and preserve the query
     request("/", "Googlebot", "POST"),
   ]) {
     assert.equal(netlify(req), undefined);
-    assert.equal(vercel(req).headers.get("x-middleware-next"), "1");
+    assert.equal(vercel(req), undefined);
   }
 });
 
