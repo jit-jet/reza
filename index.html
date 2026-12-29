@@ -11,31 +11,16 @@
     <link rel="preload" href="/fonts/Vazir-Black.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/fonts/vazir.css" />
 
-    <link rel="icon" type="image/svg+xml" href="/meta/reza.svg" />
-    <link rel="icon" type="image/png" sizes="96x96" href="/meta/reza.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/meta/reza.png?v=4" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/meta/reza.svg?v=4" />
+    <link rel="apple-touch-icon" href="/meta/apple-touch-icon.png" />
 
     <meta name="theme-color" content="#dfd1bc" />
   </head>
   <body class="is-loading">
-    <svg style="display: none" viewBox="0 0 100 64" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <g id="logo-path">
-          <path d="M0 62V22H15V34H26C38 34 38 16 26 16H0L9 2H27C52 2 58 34 38 44L44 53L66 2H78L100 62H84L72 24L57 62H33L21 47H15V62Z" />
-          <circle cx="70.5" cy="55" r="7" fill="#ff8400"/>
-        </g>
-      </defs>
-    </svg>
     <div id="app"></div>
-    <div class="preloader">
-      <svg class="preloader-svg" role="img" aria-label="Reza Ahadi" viewBox="0 0 100 64" xmlns="http://www.w3.org/2000/svg">
-        <mask id="preloader-mask">
-          <rect fill="black" height="64" width="100"></rect>
-          <rect fill="white" height="64" width="100" class="preloader-rect" style="transform: scaleY(0)"></rect>
-        </mask>
-
-        <use href="#logo-path" class="preloader-path" opacity="0.3"></use>
-        <use href="#logo-path" class="preloader-path" mask="url(#preloader-mask)"></use>
-      </svg>
+    <div class="preloader" aria-hidden="true">
+      <img class="preloader-stamp" src="/meta/reza-logo.png" alt="" width="144" height="144" fetchpriority="high" />
     </div>
     <script type="module" src="./src/main.ts"></script>
   </body>
