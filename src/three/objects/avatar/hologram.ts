@@ -12,6 +12,7 @@ const init = () => {
   // Both passes must use the exact same animated pose during the scan.
   if (!hologram) {
     hologram = new SkinnedMesh(body.geometry, getMaterial());
+    hologram.morphTargetInfluences = body.morphTargetInfluences;
     hologram.bind(body.skeleton, body.bindMatrix);
     hologram.frustumCulled = false;
     hologram.renderOrder = 23;

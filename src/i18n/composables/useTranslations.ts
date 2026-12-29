@@ -1,35 +1,30 @@
-import { watch } from "vue";
+import { onMounted, watch } from "vue";
 import { loadTranslations } from "../utils/load";
 import { locale, translations } from "../store";
-import { onMounted } from "vue";
-import { LOCALES } from "../constants";
+import { LOCALES, LOCALE_DEFAULT } from "../constants";
 
 import type { Locale } from "../types";
 
 export const useTranslations = () => {
   onMounted(() => {
-    locale.value = window.localStorage.getItem("portfolio-locale") as Locale;
-    if (!locale.value) {
-      const preferredLocale = navigator.language.split("-")[0] as Locale;
-
-      if (preferredLocale in LOCALES) {
-        locale.value = preferredLocale;
-      } else {
-        locale.value = "en";
-      }
-    }
+    const saved = window.localStorage.getItem("portfolio-language") as Locale | null;
+    locale.value = saved && Object.hasOwn(LOCALES, saved) ? saved : LOCALE_DEFAULT;
   });
 
   watch(locale, () => {
     if (!locale.value) return;
-    window.localStorage.setItem("portfolio-locale", locale.value);
+    document.documentElement.lang = locale.value;
+    document.documentElement.dir = locale.value === "fa" ? "rtl" : "ltr";
+    window.localStorage.setItem("portfolio-language", locale.value);
   });
 
   watch(
     locale,
     async (newLocale) => {
       if (!newLocale) return;
-      translations.value = (await loadTranslations("common", newLocale)) ?? {};
+      const messages = await loadTranslations("common", newLocale);
+      if (locale.value !== newLocale) return;
+      translations.value = messages ?? {};
     },
     { immediate: true },
   );

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import HeaderLink from "./HeaderLink.vue";
-import { onMounted, ref } from "vue";
+import { onMounted, ref, computed } from "vue";
+import { locale } from "../i18n/store";
 import { t } from "../i18n/utils/translate";
 import { lenis } from "../composables/useScroll";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -15,26 +16,21 @@ const handleLinkClick = (link: string) => {
 type ActiveLink = "about" | "projects" | "contact";
 const activeLink = ref<ActiveLink | null>(null);
 const sections: ActiveLink[] = ["about", "projects", "contact"];
-const ariaLabels = {
-  about: t("about"),
-  projects: t("projects"),
-  contact: t("contact"),
-};
 
+const navigation = computed(() => locale.value === "fa" ? [...sections].reverse() : sections);
 const isMounted = ref(false);
 
-const barStyle = ref({ transform: "" });
 const ITEM_WIDTH = 128;
 
 const { isDarkTheme, hasScrolledIntoView } = useHeaderTheme();
 
-const updateBarPosition = () => {
-  const index = sections.indexOf(activeLink.value as ActiveLink);
+const barStyle = computed(() => {
+  const index = navigation.value.indexOf(activeLink.value as ActiveLink);
   const left = index * ITEM_WIDTH;
-  barStyle.value = {
+  return {
     transform: `translateX(${left}px)`,
   };
-};
+});
 
 onMounted(() => {
   sections.forEach((section) => {
@@ -44,11 +40,9 @@ onMounted(() => {
       end: "bottom center",
       onEnter: () => {
         activeLink.value = section;
-        updateBarPosition();
       },
       onEnterBack: () => {
         activeLink.value = section;
-        updateBarPosition();
       },
       onLeave: () => (activeLink.value = null),
       onLeaveBack: () => (activeLink.value = null),
@@ -72,7 +66,7 @@ onMounted(() => {
         :style="barStyle"
       ></div>
       <HeaderLink
-        v-for="section in sections"
+        v-for="section in navigation"
         :key="section"
         :is-active="activeLink === section"
         :class="[
@@ -82,7 +76,7 @@ onMounted(() => {
         ]"
         @click="handleLinkClick('#' + section)"
         :is-dark-theme="isDarkTheme"
-        :aria-label="ariaLabels[section]"
+        :aria-label="t(section)"
       >
         {{ t(section) }}
       </HeaderLink>

@@ -28,7 +28,7 @@ watch(projectId, () => {
           {{ content.title }}
         </h1>
       </div>
-      <div class="project-hero-tags">
+      <div v-if="content.tags.length" class="project-hero-tags">
         <Tag v-for="tag in content.tags" :key="tag" :variant="tag" />
       </div>
     </div>
@@ -118,7 +118,9 @@ watch(projectId, () => {
   &-title {
     font-size: var(--font-size-title-lg);
     color: var(--color-text-400);
-    line-height: var(--line-height-title);
+    line-height: 1.45;
+    direction: inherit;
+    &:lang(fa) { direction: rtl; }
     transform: translateY(0%);
     animation: project-hero-title-visible 0.5s var(--ease-smooth);
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref, watch, onMounted } from "vue";
-import { previews } from "../../../content/projects/previews";
+import { computed, watch } from "vue";
+import { getProjects } from "../../../content/projects";
 import { locale } from "../../../i18n/store";
 import PreviewCard from "../../projects/components/PreviewCard.vue";
 import NotchSection from "../../../components/NotchSection.vue";
@@ -10,24 +10,15 @@ import { isFeatureEnabled } from "../../../utils/features";
 
 import type { ProjectPreview } from "../../../content/types";
 
-const loadedPreviews = ref<ProjectPreview[] | null>(null);
+const loadedPreviews = computed(() => locale.value ? getProjects(locale.value) : []);
 
 const emit = defineEmits<{
   (e: "loaded", previews: ProjectPreview[]): void;
 }>();
 
-const loadPreviews = async () => {
-  if (!locale.value) return;
-  const func = previews[locale.value as keyof typeof previews];
-  if (!func) return;
-  const module = await func();
-  loadedPreviews.value = module.default;
-  emit("loaded", module.default);
-};
-
-watch(locale, loadPreviews);
-
-onMounted(loadPreviews);
+watch(loadedPreviews, (items) => {
+  if (items.length) emit("loaded", items);
+}, { immediate: true });
 </script>
 
 <template>
@@ -42,7 +33,7 @@ onMounted(loadPreviews);
     </div>
     <div class="grid">
       <div class="projects-cards">
-        <PreviewCard v-for="preview in loadedPreviews" :key="preview.title" :preview="preview" />
+        <PreviewCard v-for="preview in loadedPreviews" :key="preview.slug" :preview="preview" />
         <PreviewCard v-if="isFeatureEnabled('startProject')" />
       </div>
     </div>
@@ -79,13 +70,14 @@ onMounted(loadPreviews);
     position: relative;
     padding-top: var(--space-md);
     grid-column: 1 / 13;
+    justify-self: start;
 
-    @include mixins.mq("md") {
-      grid-column: 1 / 10;
+    &:lang(fa) {
+      justify-self: end;
     }
 
     @include mixins.mq("lg") {
-      grid-column: 3 / 8;
+      grid-column: 3 / span 8;
     }
 
     &-copy {
@@ -105,11 +97,11 @@ onMounted(loadPreviews);
     &-banner {
       position: absolute;
       top: 0;
-      left: -8px;
+      inset-inline-start: -8px;
       transform: translate(0, -20%) rotate(-4deg);
 
       @include mixins.mq("lg") {
-        left: -16px;
+        inset-inline-start: -16px;
         transform: translate(0, -20%) rotate(-6deg);
       }
     }
@@ -135,6 +127,7 @@ onMounted(loadPreviews);
   }
 
   &-cards {
+    &:lang(fa) { direction: rtl; }
     max-width: 100%;
     flex: 1;
     grid-column: 1 / span 12;

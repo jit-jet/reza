@@ -1,39 +1,15 @@
 <script setup lang="ts">
 import { projectId, projectVisible, recentProjectId } from "../../../composables/useRouteObserver";
 import { isTransitioning } from "../../../composables/useProjectTransition";
-import { ref, watch } from "vue";
-import { projectModules } from "../../../content/projects";
+import { computed, watch } from "vue";
+import { getProject } from "../../../content/projects";
 import ProjectContent from "./ProjectContent.vue";
 import Footer from "../../../components/Footer.vue";
 import { locale } from "../../../i18n/store";
 import { lenis } from "../../../composables/useScroll";
 
-import type { Locale } from "../../../i18n/types";
-
-const loading = ref(true);
-const content = ref(null);
-const error = ref<Error | null>(null);
-
-const fetchProject = async (project: string | undefined) => {
-  try {
-    const module = await projectModules[locale.value as Locale][project as string].default;
-    content.value = module;
-    loading.value = false;
-  } catch (err) {
-    error.value = new Error(`Failed to fetch project ${project}`);
-  } finally {
-    loading.value = false;
-  }
-};
-
-watch(
-  [recentProjectId, locale],
-  () => {
-    if (recentProjectId.value) {
-      fetchProject(recentProjectId.value);
-    }
-  },
-  { immediate: true },
+const content = computed(() =>
+  recentProjectId.value && locale.value ? getProject(recentProjectId.value, locale.value) : undefined,
 );
 
 watch(

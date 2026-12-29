@@ -1,7 +1,6 @@
 @use "./reset.scss";
 @use "./variables.scss";
 @use "./colors.scss";
-@use "./fonts.scss";
 @use "./grid.scss";
 @use "./lenis.scss";
 @use "./projects.scss";
@@ -11,7 +10,7 @@ html {
   background: var(--color-background-400);
   color: var(--color-text-400);
   --icon-color: var(--color-text-400);
-  font-family: "Urbanist";
+  font-family: "Vazir", Tahoma, sans-serif;
   letter-spacing: 0.02em;
   overflow-y: scroll !important;
 
@@ -59,4 +58,25 @@ html {
   * {
     pointer-events: none;
   }
+}
+
+// Keep the grid aligned with the camera and projected 3D elements.
+html[lang="fa"] {
+  letter-spacing: normal;
+
+  #app { direction: ltr; }
+
+  :is(.hero-title, .contact-title, .box-description-content, .box-details-content,
+      .box-services-title, .projects-title-copy, .projects-title-banner, .preview-card-copys,
+      .project-hero-description, .project-hero-buttons, .footer-credits,
+      .next-project-prefix, .header-home-link) {
+    direction: rtl;
+    letter-spacing: normal;
+  }
+
+  .hero-banner { direction: rtl; }
+  .hero-title, .contact-title { line-height: 1.24; }
+  .box-details-title { font-size: clamp(16px, 2vw, 29px); white-space: nowrap; }
+  .box-description-copy p, .project-hero-description { line-height: 1.75; }
+  .appearing-text-value { inset-inline-start: 0; width: 100%; }
 }

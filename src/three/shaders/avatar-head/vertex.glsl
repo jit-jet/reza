@@ -1,3 +1,4 @@
+#include <morphtarget_pars_vertex>
 #include <skinning_pars_vertex>
 #include ../includes/avatar-progress/vertex.glsl;
 varying vec2 vUv;
@@ -9,6 +10,7 @@ void main() {
     #include <beginnormal_vertex>
     #include <skinnormal_vertex>
     #include <begin_vertex>
+    #include <morphtarget_vertex>
     #include <skinning_vertex>
     #include <project_vertex>
     vNormal = normalMatrix * objectNormal;

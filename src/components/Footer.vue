@@ -5,7 +5,6 @@ import Clickable from "./Clickable.vue";
 import LangSwitch from "./LangSwitch.vue";
 import NotchSection from "./NotchSection.vue";
 import { t } from "../i18n/utils/translate";
-import { locale } from "../i18n/store";
 import ButtonRound from "./ButtonRound.vue";
 import { lenis } from "../composables/useScroll";
 import ArrowRightLong from "./icons/ArrowRightLong.vue";
@@ -29,6 +28,8 @@ const showAttribution = import.meta.env.VITE_SHOW_ATTRIBUTION !== "false";
     <div class="footer-content">
       <div
         class="footer-back-to-top"
+        role="button"
+        :aria-label="t('back-to-top')"
         tabindex="0"
         @click="handleBackToTop"
         @keydown.enter="handleBackToTop"
@@ -41,37 +42,18 @@ const showAttribution = import.meta.env.VITE_SHOW_ATTRIBUTION !== "false";
       <div class="footer-top">
         <Social v-if="withSocial" />
         <div class="footer-top-links">
-          <div class="footer-top-links-legal">
-            <Clickable renderAs="div">
-              <Link
-                :href="locale === 'de' ? '/de/privacy' : '/privacy'"
-                class="footer-link"
-                :external="true"
-                data-cursor="circle-white"
-                >{{ t("privacy") }}</Link
-              >
-            </Clickable>
-            <Clickable renderAs="div">
-              <Link
-                :href="locale === 'de' ? '/de/legal' : '/legal'"
-                class="footer-link children-unclickable"
-                :external="true"
-                data-cursor="circle-white"
-                >{{ t("legal") }}</Link
-              >
-            </Clickable>
-          </div>
           <LangSwitch />
         </div>
       </div>
       <div class="footer-credits">
-        <div v-if="showAttribution" class="footer-credits-built">
+        <div v-if="showAttribution" data-nosnippet class="footer-credits-built">
           <p>
             {{ t("original-concept-by") }}
           </p>
           <Clickable renderAs="div">
             <Link
               href="https://david-hckh.com"
+              rel="nofollow noopener noreferrer"
               class="footer-link children-unclickable"
               external
               data-cursor="circle-white"
@@ -79,7 +61,7 @@ const showAttribution = import.meta.env.VITE_SHOW_ATTRIBUTION !== "false";
             >
           </Clickable>
         </div>
-        <p>© {{ new Date().getFullYear() }} David Heckhoff</p>
+        <p>© {{ new Date().getFullYear() }} {{ t("first-name") }} {{ t("last-name") }}</p>
       </div>
     </div>
   </footer>
@@ -133,21 +115,7 @@ const showAttribution = import.meta.env.VITE_SHOW_ATTRIBUTION !== "false";
     }
 
     &-links {
-      display: flex;
-      flex-direction: column-reverse;
-      align-items: center;
-      gap: var(--space-md);
-
-      &-legal {
-        display: flex;
-        flex-direction: row;
-        gap: var(--space-md);
-      }
-
       @include mixins.mq("md") {
-        gap: var(--space-lg);
-        flex-direction: row;
-        position: relative;
         margin-left: auto;
       }
     }

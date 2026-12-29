@@ -15,14 +15,14 @@ export default {
   tags: ["three", "node", "kubernetes", "redis", "postgresql"],
   videoBorder: true,
   description:
-    "Quibbo ist eine Plattform für schnelle, rundenbasierte Multiplayer-Spiele. Sie verbindet Matchmaking, anpassbare 3D-Avatare und Account-Integration mit einem Rangsystem auf ELO-Basis.<br/><br/>Das Projekt begann als technisches Experiment und entwickelte sich zu einem skalierbaren System, um neue Spielideen auszuprobieren.",
+    "Quibbo بستری برای بازی‌های چندنفره با دورهای کوتاه و سریع است. بازیکنان می‌توانند حریف پیدا کنند، آواتار سه‌بعدی خود را بسازند و بر اساس رتبه‌شان در حساب کاربری پاداش بگیرند.<br/><br/>این پروژه با یک آزمایش فنی شروع شد و به بستری مقیاس‌پذیر برای آزمودن ایده‌های تازهٔ بازی تبدیل شد.",
   components: [
     {
       type: "media",
       props: {
         type: "video",
         src: videoQuibbo,
-        caption: "Benutzeroberfläche",
+        caption: "تجربهٔ کاربری",
       },
     },
     {
@@ -30,8 +30,8 @@ export default {
       props: {
         type: "image",
         src: quibbo0,
-        alt: "Avatar Ersteller",
-        caption: "Avatar Ersteller",
+        alt: "ساخت آواتار",
+        caption: "ساخت آواتار",
       },
     },
     {
@@ -39,8 +39,8 @@ export default {
       props: {
         type: "image",
         src: quibbo1,
-        alt: "Mehrspieler Tic-Tac-Toe",
-        caption: "Mehrspieler Tic-Tac-Toe",
+        alt: "بازی دوز چندنفره",
+        caption: "بازی دوز چندنفره",
       },
     },
     {
@@ -48,8 +48,8 @@ export default {
       props: {
         type: "image",
         src: quibbo2,
-        alt: "Verschiedene Minispiele",
-        caption: "Verschiedene Minispiele",
+        alt: "مجموعهٔ بازی‌های کوتاه",
+        caption: "مجموعهٔ بازی‌های کوتاه",
       },
     },
     {
@@ -57,8 +57,8 @@ export default {
       props: {
         type: "image",
         src: quibbo3,
-        alt: "Avatar Variationen",
-        caption: "Avatar Variationen",
+        alt: "آواتارهای مختلف",
+        caption: "آواتارهای مختلف",
       },
     },
     {
@@ -66,8 +66,8 @@ export default {
       props: {
         type: "image",
         src: quibbo4,
-        alt: "Responsives Design",
-        caption: "Responsives Design",
+        alt: "طراحی واکنش‌گرا",
+        caption: "طراحی واکنش‌گرا",
       },
     },
     {
@@ -75,8 +75,8 @@ export default {
       props: {
         type: "image",
         src: quibbo5,
-        alt: "Dunkles Design",
-        caption: "Dunkles Design",
+        alt: "حالت تاریک",
+        caption: "حالت تاریک",
       },
     },
   ],

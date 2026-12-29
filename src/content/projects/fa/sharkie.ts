@@ -15,14 +15,14 @@ export default {
   live: "https://sharkie.david-hckh.com/",
   source: "https://github.com/davidhckh/sharkie-game",
   description:
-    "Sharkie ist ein 2D-Unterwasser-Abenteuerspiel, entwickelt mit Vanilla JavaScript und HTML5 Canvas.<br/><br/>Das Projekt basiert auf objektorientierten Programmierprinzipien und nutzt eigene Klassen für Spielfiguren, Gegner und Spielsysteme, ergänzt durch flüssige Animationen, Kampfsysteme und mehrschichtige Parallax-Hintergründe.",
+    "Sharkie یک بازی ماجراجویی دوبعدی در اعماق دریاست که با جاوااسکریپت خالص و Canvas در HTML5 ساخته شده است.<br/><br/>در ساختار شیءگرای بازی، شخصیت‌ها، دشمنان و سیستم‌های بازی کلاس‌های مجزا دارند. حرکت روان شخصیت‌ها، سازوکار مبارزه و حرکت لایه‌های پس‌زمینه با سرعت‌های متفاوت به محیط بازی عمق می‌دهند.",
   components: [
     {
       type: "media",
       props: {
         type: "video",
         src: videoSharkie,
-        caption: "Gameplay",
+        caption: "روند بازی",
       },
     },
     {
@@ -30,8 +30,8 @@ export default {
       props: {
         type: "image",
         src: sharkie0,
-        alt: "Spielfiguren und Karten-Design",
-        caption: "Spielfiguren und Karten-Design",
+        alt: "طراحی شخصیت‌ها و نقشه",
+        caption: "طراحی شخصیت‌ها و نقشه",
       },
     },
     {
@@ -39,8 +39,8 @@ export default {
       props: {
         type: "image",
         src: sharkie1,
-        alt: "Boss-Kampf",
-        caption: "Boss-Kampf",
+        alt: "نبرد با غول مرحله",
+        caption: "نبرد با غول مرحله",
       },
     },
     {
@@ -48,8 +48,8 @@ export default {
       props: {
         type: "image",
         src: sharkie2,
-        alt: "Mission",
-        caption: "Mission",
+        alt: "مأموریت",
+        caption: "مأموریت",
       },
     },
     {
@@ -57,8 +57,8 @@ export default {
       props: {
         type: "image",
         src: sharkie3,
-        alt: "Sieg-Screen",
-        caption: "Sieg-Screen",
+        alt: "صفحهٔ پیروزی",
+        caption: "صفحهٔ پیروزی",
       },
     },
     {
@@ -66,8 +66,8 @@ export default {
       props: {
         type: "image",
         src: sharkie4,
-        alt: "Todes-Screen",
-        caption: "Todes-Screen",
+        alt: "صفحهٔ باخت",
+        caption: "صفحهٔ باخت",
       },
     },
   ],

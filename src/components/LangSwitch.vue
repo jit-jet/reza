@@ -3,8 +3,9 @@ import Button from "./Button.vue";
 import { locale } from "../i18n/store";
 import { changeLocale } from "../i18n/utils/locale";
 
+const next = { fa: "en", en: "fa" } as const;
 const handleLangSwitch = () => {
-  changeLocale(locale.value === "de" ? "en" : "de");
+  if (locale.value) changeLocale(next[locale.value]);
 };
 </script>
 
@@ -14,6 +15,6 @@ const handleLangSwitch = () => {
     size="sm"
     @click="handleLangSwitch"
     data-cursor="circle-white"
-    >{{ locale === "de" ? "EN" : "DE" }}</Button
+    >{{ locale === "fa" ? "EN" : "FA" }}</Button
   >
 </template>

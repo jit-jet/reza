@@ -1,18 +1,32 @@
+import carkhodro from "../../assets/thumbnails/carkhodro.webp";
+import ordme from "../../assets/thumbnails/ordme.webp";
+import cutieto from "../../assets/thumbnails/cutieto.webp";
+import ordingpart from "../../assets/thumbnails/ordingpart.webp";
 import type { Locale } from "../../i18n/types";
+import type { ProjectContent } from "../types";
 
-export const projectIds = ["cubewar", "quibbo", "sharkie", "particles", "pokedex"];
-//export const projectIds = ["streakon", "cubewar", "quibbo", "sharkie", "pokedex"];
+import { projects } from "./catalog";
 
-function simplifyModules(glob: Record<string, any>) {
-  const result: Record<string, any> = {};
-  for (const [path, mod] of Object.entries(glob)) {
-    const match = path.match(/\/([a-z0-9_-]+)\.ts$/i);
-    if (match) result[match[1] as string] = mod;
-  }
-  return result;
+const thumbnails = { carkhodro, ordme, cutieto, ordingpart };
+
+export const projectIds = projects.map(({ slug }) => slug);
+
+export function getProjects(locale: Locale) {
+  return projects.map((project) => ({
+    slug: project.slug,
+    thumbnail: thumbnails[project.slug],
+    live: project.live,
+    ...project[locale],
+  }));
 }
 
-export const projectModules = {
-  de: simplifyModules(import.meta.glob("./de/*.ts", { eager: true })),
-  en: simplifyModules(import.meta.glob("./en/*.ts", { eager: true })),
-} as const satisfies Record<Locale, Record<string, any>>;
+export function getProject(slug: string, locale: Locale): ProjectContent | undefined {
+  const project = getProjects(locale).find((item) => item.slug === slug);
+  if (!project) return;
+  const { title, description, thumbnail, live } = project;
+  const alt = { fa: "صفحهٔ اصلی", en: "Homepage" }[locale];
+  return {
+    title, description, live, theme: "light", tags: [],
+    components: [{ type: "media", props: { type: "image", src: thumbnail, alt: alt + " " + title } }],
+  };
+}

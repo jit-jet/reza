@@ -16,14 +16,14 @@ export default {
   videoBorder: false,
   live: "https://cubewar.io",
   description:
-    "CubeWar ist ein browserbasiertes Multiplayer-Spiel, in dem Spieler in schnellen, strategischen Kämpfen gegeneinander antreten.<br/><br/>Ich habe den gesamten Stack selbst entwickelt, inklusive der Spiel-Engine, des Client-Timeline-Systems und des Echtzeit-Netzwerks mit Redis-basiertem Matchmaking für flüssiges Gameplay.",
+    "در بازی چندنفرهٔ CubeWar، بازیکنان در مرورگر کنترل شخصیت‌های مکعبی را به دست می‌گیرند و در نبردهایی سریع و تاکتیکی رقابت می‌کنند.<br/><br/>موتور بازی، زمان‌بندی رویدادها در مرورگر و ارتباط بلادرنگ بین بازیکنان از پایه پیاده‌سازی شده‌اند. سیستم حریف‌یابی با Redis کمک می‌کند بازی با تعداد زیادی بازیکن هم‌زمان روان بماند.",
   components: [
     {
       type: "media",
       props: {
         type: "video",
         src: videoCubeWar,
-        caption: "Gameplay",
+        caption: "روند بازی",
       },
     },
     {
@@ -31,8 +31,8 @@ export default {
       props: {
         type: "image",
         src: cubewar0,
-        alt: "Tutorial",
-        caption: "Tutorial",
+        alt: "آموزش بازی",
+        caption: "آموزش بازی",
       },
     },
     {
@@ -40,8 +40,8 @@ export default {
       props: {
         type: "image",
         src: cubewar1,
-        alt: "Karten Themen",
-        caption: "Karten Themen",
+        alt: "طرح‌های نقشه",
+        caption: "طرح‌های نقشه",
       },
     },
     {
@@ -49,8 +49,8 @@ export default {
       props: {
         type: "image",
         src: cubewar2,
-        alt: "Authentifizierung",
-        caption: "Authentifizierung",
+        alt: "احراز هویت",
+        caption: "احراز هویت",
       },
     },
     {
@@ -58,8 +58,8 @@ export default {
       props: {
         type: "image",
         src: cubewar3,
-        alt: "Responsives Design",
-        caption: "Responsives Design",
+        alt: "طراحی واکنش‌گرا",
+        caption: "طراحی واکنش‌گرا",
       },
     },
     {
@@ -67,8 +67,8 @@ export default {
       props: {
         type: "image",
         src: cubewar4,
-        alt: "Mehrere Spielmodi",
-        caption: "Mehrere Spielmodi",
+        alt: "حالت‌های مختلف بازی",
+        caption: "حالت‌های مختلف بازی",
       },
     },
     {
@@ -76,8 +76,8 @@ export default {
       props: {
         type: "image",
         src: cubewar5,
-        alt: "Party-System",
-        caption: "Party-System",
+        alt: "تشکیل گروه",
+        caption: "تشکیل گروه",
       },
     },
   ],

@@ -29,7 +29,7 @@ const contactRotation = new Euler(0, -Math.PI, 0);
 const init = () => {
   setupMesh();
   animations.init();
-  face.init();
+  face.init(body);
   avatarLeftDesktop.init();
   gsap.ticker.add(tick);
 };
@@ -48,7 +48,7 @@ const setupMesh = () => {
     fragmentShader: headFragmentShader,
     transparent: true,
     vertexColors: true,
-    uniforms: { uHeadTexture: { value: texture }, ...uniforms, ...face.uniforms },
+    uniforms: { uHeadTexture: { value: texture }, ...uniforms },
   });
   body.frustumCulled = false;
   body.renderOrder = 24;

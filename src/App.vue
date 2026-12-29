@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { watch } from "vue";
+import { locale } from "./i18n/store";
+import { renderHead } from "./seo";
 import Header from "./components/Header.vue";
 import { useTranslations } from "./i18n/composables/useTranslations";
 import { usePreloader } from "./composables/usePreloader";
@@ -17,7 +20,13 @@ const { isTransitioning } = useProjectTransition();
 useTranslations();
 usePreloader();
 useScroll();
-useRouteObserver();
+const { path } = useRouteObserver();
+watch([path, locale], ([pathname, language]) => {
+  const template = document.createElement("template");
+  template.innerHTML = renderHead(pathname, language ?? "fa");
+  document.head.querySelectorAll("[data-portfolio]").forEach((tag) => tag.remove());
+  document.head.append(template.content);
+}, { immediate: true });
 const { isTouch } = useAgent();
 </script>
 

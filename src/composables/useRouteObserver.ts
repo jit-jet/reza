@@ -1,3 +1,4 @@
+import { projectIds } from "../content/projects";
 import { ref, computed, onMounted, onUnmounted } from "vue";
 import { isTransitioning } from "./useProjectTransition";
 
@@ -12,7 +13,8 @@ export const path = ref(typeof window !== "undefined" ? window.location.pathname
 // -----------------------------------------------------------------------------
 
 export const isProjectRoute = (path: string) => {
-  return path.match(/^\/project\/([^/]+)$/);
+  const match = path.match(/^\/project\/([^/]+)\/?$/);
+  return match && projectIds.some((slug) => slug === match[1]) ? match : null;
 };
 
 export const projectId = computed(() => {

@@ -2,6 +2,7 @@
 import { ref, onMounted, onUnmounted } from "vue";
 import { transitions } from "../../../animations";
 import { t } from "../../../i18n/utils/translate";
+import { email, emailUrl, phone, phoneUrl } from "../../../content/social";
 import Social from "../../../components/Social.vue";
 
 const contactElement = ref<HTMLElement | null>(null);
@@ -21,6 +22,10 @@ onUnmounted(() => {
   <div class="contact grid" ref="contactElement">
     <div class="contact-content">
       <h2 class="contact-title" v-html="t('lets-work-together')"></h2>
+      <address class="contact-details" dir="ltr">
+        <a :href="emailUrl" data-cursor="circle-white">{{ email }}</a>
+        <a :href="phoneUrl" data-cursor="circle-white">{{ phone }}</a>
+      </address>
       <Social variant="background" />
     </div>
   </div>
@@ -60,6 +65,20 @@ onUnmounted(() => {
     @include mixins.mq("lg") {
       grid-column: 2 / 6;
     }
+  }
+
+  &-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xs);
+    &:lang(fa) { align-items: flex-end; }
+
+    font-style: normal;
+    font-size: clamp(14px, 1.5vw, 19px);
+    overflow-wrap: anywhere;
+
+    a:hover, a:focus-visible { text-decoration: underline; }
   }
 
   &-title {

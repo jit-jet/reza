@@ -16,13 +16,7 @@ const props = defineProps<{
 const resolvedTo = computed(() => {
   const base = props.href || props.to || "/";
 
-  let path = base;
-
-  if (path.length > 1 && path.endsWith("/")) {
-    path = path.slice(0, -1);
-  }
-
-  return path;
+  return /^\/project\/[^/]+$/.test(base) ? base + "/" : base;
 });
 
 const handleClick = (event: MouseEvent) => {

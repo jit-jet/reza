@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { computed, ref, watchEffect, onBeforeUnmount } from "vue";
+import { ref, watchEffect, onBeforeUnmount } from "vue";
 import gsap from "gsap";
-import { locale } from "../../../i18n/store";
 import { t } from "../../../i18n/utils/translate";
 import AppearingText from "../../../components/AppearingText.vue";
 import { BREAKPOINTS } from "../../../utils/sizes";
@@ -106,25 +105,13 @@ const handleTimelineCreated = (timeline: gsap.core.Timeline, delay: number) => {
   timelines.value = updatedTimelines;
 };
 
-const SERVICES_EN = [
-  { name: "Three.js & WebGL" },
-  { name: "Node.js & WebSockets" },
-  { name: "React & Vue" },
-  { name: "Kubernetes & Redis" },
-  { name: "Real-time Multiplayer" },
-] as const satisfies { name: string }[];
-
-const SERVICES_DE = [
-  { name: "Three.js & WebGL" },
-  { name: "Node.js & WebSockets" },
-  { name: "React & Vue" },
-  { name: "Kubernetes & Redis" },
-  { name: "Echtzeit-Mehrspieler" },
-] as const satisfies { name: string }[];
-
-const services = computed(() => {
-  return locale.value === "en" ? SERVICES_EN : SERVICES_DE;
-});
+const services = [
+  "Full-Stack Next.js",
+  "UI/UX Design",
+  "Software Architecture",
+  "Web Performance Optimization",
+  "Teacher",
+] as const;
 </script>
 
 <template>
@@ -140,15 +127,15 @@ const services = computed(() => {
           />
         </div>
         <div class="box-services-list">
-          <div class="box-services-list-item" v-for="(service, index) in services" :key="service.name">
-            <p class="box-services-list-item-name">
+          <div class="box-services-list-item" v-for="(service, index) in services" :key="service">
+            <div class="box-services-list-item-name" dir="ltr">
               <AppearingText
-                :text="service.name"
+                :text="service"
                 :steps="1"
                 :duration="0.35"
                 @timeline:created="(tl: gsap.core.Timeline) => handleTimelineCreated(tl, 0.15 + index * 0.1)"
               />
-            </p>
+            </div>
           </div>
         </div>
       </div>
@@ -257,6 +244,8 @@ const services = computed(() => {
       }
 
       &-name {
+        overflow-wrap: anywhere;
+        line-height: 1.5;
         font-size: var(--font-size-md);
 
         @include mixins.landscape {
@@ -264,7 +253,7 @@ const services = computed(() => {
         }
 
         @include mixins.landscape-large {
-          font-size: var(--font-size-lg);
+          font-size: clamp(15px, 1.35vw, 18px);
         }
       }
     }

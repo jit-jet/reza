@@ -12,15 +12,15 @@ export default {
   videoBorder: false,
   live: "https://www.streakon.app",
   description:
-    "StreakOn unterstützt kleine Gruppen dabei, durch gemeinsame Streaks und einfache Check-ins bei täglichen Gewohnheiten dranzubleiben.<br/><br/>Die App wurde mit Fokus auf geringe Interaktionshürden, mobile Nutzung und leichte soziale Funktionen entwickelt – mit Next.js, Node.js, PostgreSQL und Redis.",
+    "StreakOn به اعضای گروه‌های کوچک کمک می‌کند با ثبت سادهٔ فعالیت‌های روزانه و پیگیری روزهای متوالی، به عادت‌هایشان پایبند بمانند.<br/><br/>این برنامه با تمرکز بر کاربری آسان در موبایل و تعامل ساده بین اعضا، با Next.js، Node.js، PostgreSQL و Redis ساخته شده است.",
   components: [
     {
       type: "media",
       props: {
         type: "image",
         src: streakon0,
-        alt: "Solo- und Gruppen-Streaks",
-        caption: "Solo- und Gruppen-Streaks",
+        alt: "تداوم فعالیت فردی و گروهی",
+        caption: "تداوم فعالیت فردی و گروهی",
       },
     },
     {
@@ -28,8 +28,8 @@ export default {
       props: {
         type: "image",
         src: streakon1,
-        alt: "Streak-Fortschritt",
-        caption: "Streak-Fortschritt",
+        alt: "روند پیشرفت",
+        caption: "روند پیشرفت",
       },
     },
     {
@@ -37,8 +37,8 @@ export default {
       props: {
         type: "image",
         src: streakon2,
-        alt: "Freunde anfeuern",
-        caption: "Freunde anfeuern",
+        alt: "تشویق دوستان",
+        caption: "تشویق دوستان",
       },
     },
     {
@@ -46,8 +46,8 @@ export default {
       props: {
         type: "image",
         src: streakon3,
-        alt: "Einladungs-Flow",
-        caption: "Einladungs-Flow",
+        alt: "مراحل دعوت از دوستان",
+        caption: "مراحل دعوت از دوستان",
       },
     },
   ],

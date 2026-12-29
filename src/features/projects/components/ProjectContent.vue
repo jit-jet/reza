@@ -5,26 +5,19 @@ import ProjectComponent from "./ProjectComponent.vue";
 import Link from "../../../components/Link.vue";
 import NextProject from "./NextProject.vue";
 import { locale } from "../../../i18n/store";
-import { previews } from "../../../content/projects/previews";
-import { ref, computed, watch, onMounted } from "vue";
+import { getProjects } from "../../../content/projects";
+import { computed } from "vue";
 
-import type { ProjectContent, ProjectPreview } from "../../../content/types";
+import type { ProjectContent } from "../../../content/types";
 
 const { content, projectId } = defineProps<{
   content: ProjectContent;
   projectId: string;
 }>();
 
-const loadedPreviews = ref<ProjectPreview[] | null>(null);
-
-const loadPreviews = async () => {
-  const module = await previews[locale.value as keyof typeof previews]();
-  loadedPreviews.value = module.default;
-};
-
 const nextProject = computed(() => {
-  const previews = loadedPreviews.value;
-  if (!previews) return null;
+  if (!locale.value) return null;
+  const previews = getProjects(locale.value);
 
   const currentIndex = previews.findIndex((p) => p.slug === projectId);
   if (currentIndex === -1) return null;
@@ -34,9 +27,7 @@ const nextProject = computed(() => {
   return previews[nextIndex];
 });
 
-watch(locale, loadPreviews);
 
-onMounted(loadPreviews);
 </script>
 
 <template>

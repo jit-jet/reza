@@ -6,7 +6,7 @@ import { t } from "../i18n/utils/translate";
 import { useHeaderTheme } from "../composables/useHeaderTheme";
 import { lenis } from "../composables/useScroll";
 import { projectId } from "../composables/useRouteObserver";
-import { social } from "../content/social";
+import { emailUrl } from "../content/social";
 import ButtonRound from "./ButtonRound.vue";
 import ArrowRight from "./icons/ArrowRight.vue";
 import { useRouter } from "../composables/useRouter";
@@ -91,10 +91,11 @@ const getInTouchClassNames = computed(() => {
     </div>
     <div class="header-right">
       <Button
+        v-if="emailUrl"
         renderAs="a"
         variant="accent"
         :aria-label="t('get-in-touch')"
-        :href="social.find((item) => item.name === 'mail')?.url ?? ''"
+        :href="emailUrl"
         external
         :class="getInTouchClassNames"
         data-cursor="circle-white"
