@@ -2,11 +2,9 @@ import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import glsl from "vite-plugin-glsl";
 import { renderHead, routes } from "./src/seo";
-import { litePortfolio } from "./build/lite";
 
 export default defineConfig({
   plugins: [
-    litePortfolio(),
     {
       name: "portfolio-pages",
       enforce: "post",

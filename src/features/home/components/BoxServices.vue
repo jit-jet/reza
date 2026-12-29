@@ -6,7 +6,6 @@ import AppearingText from "../../../components/AppearingText.vue";
 import { BREAKPOINTS } from "../../../utils/sizes";
 import { Vector3 } from "three";
 import ProjectedElement from "../../../components/ProjectedElement.vue";
-import { services } from "../../../content/services";
 
 const point = new Vector3(0.75, 2.75, 6.75);
 
@@ -106,6 +105,13 @@ const handleTimelineCreated = (timeline: gsap.core.Timeline, delay: number) => {
   timelines.value = updatedTimelines;
 };
 
+const services = [
+  "Full-Stack Next.js",
+  "UI/UX Design",
+  "Software Architecture",
+  "Web Performance Optimization",
+  "Teacher",
+] as const;
 </script>
 
 <template>

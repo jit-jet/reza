@@ -7,8 +7,6 @@
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
     "preview": "vite preview",
-    "test:lite": "npm run build && node --test tests/lite.mjs",
-    "routes:vercel": "node build/vercel-routes.mjs",
     "typecheck": "vue-tsc -b",
     "env:copy-example": "shx -- cp -n .env.example .env",
     "env:remove": "shx -- rm -f .env"
@@ -26,7 +24,6 @@
     "@vue/tsconfig": "^0.8.1",
     "prettier": "^3.6.2",
     "sass": "^1.93.2",
-    "sharp": "^0.35.6",
     "shx": "^0.4.0",
     "typescript": "~5.9.3",
     "vite": "^7.1.7",
