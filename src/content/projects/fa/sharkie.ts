@@ -12,7 +12,6 @@ export default {
   title: "Sharkie",
   theme: "light",
   tags: ["javascript", "html", "css"],
-  live: "https://sharkie.david-hckh.com/",
   source: "https://github.com/davidhckh/sharkie-game",
   description:
     "Sharkie یک بازی ماجراجویی دوبعدی در اعماق دریاست که با جاوااسکریپت خالص و Canvas در HTML5 ساخته شده است.<br/><br/>در ساختار شیءگرای بازی، شخصیت‌ها، دشمنان و سیستم‌های بازی کلاس‌های مجزا دارند. حرکت روان شخصیت‌ها، سازوکار مبارزه و حرکت لایه‌های پس‌زمینه با سرعت‌های متفاوت به محیط بازی عمق می‌دهند.",

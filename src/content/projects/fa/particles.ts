@@ -10,7 +10,6 @@ export default {
   title: "WebGL Particles",
   theme: "dark",
   tags: ["ogl", "javascript", "glsl"],
-  live: "https://particles.david-hckh.com/",
   videoBorder: false,
   description:
     "این پروژهٔ آزمایشی با WebGL و کتابخانهٔ OGL.js ساخته شده است. فرمول‌های ریاضی و توابع نویز حرکت ذرات را تعیین می‌کنند.<br/><br/>ذرات به‌آرامی جابه‌جا می‌شوند و یک شکل سه‌بعدی را به شکلی دیگر تبدیل می‌کنند.",

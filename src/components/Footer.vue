@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import Social from "./Social.vue";
-import Link from "./Link.vue";
-import Clickable from "./Clickable.vue";
 import LangSwitch from "./LangSwitch.vue";
 import NotchSection from "./NotchSection.vue";
 import { t } from "../i18n/utils/translate";
@@ -50,16 +48,7 @@ const showAttribution = import.meta.env.VITE_SHOW_ATTRIBUTION !== "false";
           <p>
             {{ t("original-concept-by") }}
           </p>
-          <Clickable renderAs="div">
-            <Link
-              href="https://david-hckh.com"
-              rel="nofollow noopener noreferrer"
-              class="footer-link children-unclickable"
-              external
-              data-cursor="circle-white"
-              >David Heckhoff</Link
-            >
-          </Clickable>
+          <strong dir="ltr">David Heckhoff</strong>
         </div>
         <p>© {{ new Date().getFullYear() }} {{ t("first-name") }} {{ t("last-name") }}</p>
       </div>
@@ -119,10 +108,6 @@ const showAttribution = import.meta.env.VITE_SHOW_ATTRIBUTION !== "false";
         margin-left: auto;
       }
     }
-  }
-
-  &-link {
-    font-weight: 700;
   }
 
   &-credits {
